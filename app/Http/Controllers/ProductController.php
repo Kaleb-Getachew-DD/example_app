@@ -43,11 +43,16 @@ class ProductController extends Controller
         return view('products.edit', compact('product'));
     }
 
+    public function show (Product $product){
+        return view('products.show', compact('product'));
+    }
+
     /**
      * Update the specified resource in storage.
      */
     public function update(StoreProductRequest $request, Product $product)
     {
+        
         $product->update($request->validated());
         return redirect()->route('products.index')->with('success', 'Product Updated Successfully');
     }
@@ -60,4 +65,5 @@ class ProductController extends Controller
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Product Deleted Successfully');
     }
+
 }
